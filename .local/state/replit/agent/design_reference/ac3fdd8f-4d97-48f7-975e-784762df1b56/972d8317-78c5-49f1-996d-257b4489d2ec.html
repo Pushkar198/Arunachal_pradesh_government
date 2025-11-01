@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scheme Review Assistant - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1565C0',
+                        'primary-dark': '#0D47A1',
+                        secondary: '#4CAF50',
+                        warning: '#FF9800',
+                        'gray-50': '#FAFAFA',
+                        'gray-600': '#757575',
+                        'gray-900': '#212121'
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'system-ui', 'sans-serif']
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/recharts@2.8.0/es6/index.js"></script>
+</head>
+<body class="bg-gray-50 font-sans">
+    <!-- @COMPONENT: AppLayout -->
+    <div class="flex h-screen bg-gray-50">
+        <!-- @COMPONENT: Sidebar -->
+        <div class="w-64 bg-primary-dark text-white shadow-lg">
+            <div class="p-6">
+                <div class="flex items-center space-x-3">
+                    <i class="fas fa-file-alt text-2xl text-secondary"></i>
+                    <h1 class="text-xl font-bold">Scheme Review Assistant</h1>
+                </div>
+            </div>
+            
+            <nav class="mt-8">
+                <a href="#" class="flex items-center px-6 py-3 text-white bg-primary hover:bg-primary transition-colors" data-mock="true">
+                    <i class="fas fa-tachometer-alt mr-3"></i>
+                    <span>Dashboard</span>
+                </a>
+                <a href="#" class="flex items-center px-6 py-3 text-blue-200 hover:text-white hover:bg-primary transition-colors" data-mock="true">
+                    <i class="fas fa-upload mr-3"></i>
+                    <span>Upload Document</span>
+                </a>
+                <a href="#" class="flex items-center px-6 py-3 text-blue-200 hover:text-white hover:bg-primary transition-colors" data-mock="true">
+                    <i class="fas fa-comments mr-3"></i>
+                    <span>Chat Analysis</span>
+                </a>
+                <a href="#" class="flex items-center px-6 py-3 text-blue-200 hover:text-white hover:bg-primary transition-colors" data-mock="true">
+                    <i class="fas fa-file-pdf mr-3"></i>
+                    <span>Generate Report</span>
+                </a>
+                <a href="#" class="flex items-center px-6 py-3 text-blue-200 hover:text-white hover:bg-primary transition-colors" data-mock="true">
+                    <i class="fas fa-history mr-3"></i>
+                    <span>Document History</span>
+                </a>
+            </nav>
+
+            <div class="absolute bottom-0 w-64 p-6 border-t border-blue-800">
+                <div class="flex items-center space-x-3" data-mock="true">
+                    <div class="w-8 h-8 bg-secondary rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-white text-sm"></i>
+                    </div>
+                    <div>
+                        <p class="text-sm font-medium" data-bind="user.name">Admin User</p>
+                        <p class="text-xs text-blue-200" data-bind="user.role">Government Analyst</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- @END_COMPONENT: Sidebar -->
+
+        <!-- @COMPONENT: MainContent -->
+        <div class="flex-1 flex flex-col overflow-hidden">
+            <!-- @COMPONENT: Header -->
+            <header class="bg-white shadow-sm border-b border-gray-200 px-6 py-4">
+                <div class="flex items-center justify-between">
+                    <div>
+                        <h2 class="text-2xl font-bold text-gray-900">Document Analysis Dashboard</h2>
+                        <p class="text-gray-600 mt-1">Analyzing: <span class="font-medium text-primary" data-bind="document.name">Rural Employment Guarantee Scheme Review 2024.pdf</span></p>
+                    </div>
+                    <div class="flex items-center space-x-4">
+                        <button class="bg-secondary text-white px-4 py-2 rounded-lg hover:bg-green-600 transition-colors flex items-center" data-event="click:handleNewUpload">
+                            <i class="fas fa-plus mr-2"></i>
+                            New Upload
+                        </button>
+                        <button class="bg-primary text-white px-4 py-2 rounded-lg hover:bg-blue-700 transition-colors flex items-center" data-event="click:handleExportReport">
+                            <i class="fas fa-download mr-2"></i>
+                            Export Report
+                        </button>
+                    </div>
+                </div>
+            </header>
+            <!-- @END_COMPONENT: Header -->
+
+            <!-- @COMPONENT: DashboardContent -->
+            <main class="flex-1 overflow-y-auto p-6">
+                <!-- @COMPONENT: SummaryCards -->
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Document Status</p>
+                                <p class="text-2xl font-bold text-secondary mt-1" data-bind="document.status">Processed</p>
+                            </div>
+                            <div class="bg-green-100 p-3 rounded-lg">
+                                <i class="fas fa-check-circle text-secondary text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Total Pages</p>
+                                <p class="text-2xl font-bold text-gray-900 mt-1" data-bind="document.pages">247</p>
+                            </div>
+                            <div class="bg-blue-100 p-3 rounded-lg">
+                                <i class="fas fa-file-alt text-primary text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Key Findings</p>
+                                <p class="text-2xl font-bold text-gray-900 mt-1" data-bind="analysis.findings.count">18</p>
+                            </div>
+                            <div class="bg-yellow-100 p-3 rounded-lg">
+                                <i class="fas fa-lightbulb text-warning text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <p class="text-gray-600 text-sm font-medium">Sentiment</p>
+                                <p class="text-2xl font-bold text-primary mt-1" data-bind="analysis.sentiment">Mixed</p>
+                            </div>
+                            <div class="bg-purple-100 p-3 rounded-lg">
+                                <i class="fas fa-chart-pie text-purple-600 text-xl"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: SummaryCards -->
+
+                <!-- @COMPONENT: DocumentOverview -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+                    <div class="lg:col-span-2 bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Document Overview</h3>
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600">Scheme Name</p>
+                                    <p class="text-gray-900 mt-1" data-bind="document.scheme_name">Mahatma Gandhi National Rural Employment Guarantee Act (MGNREGA)</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600">Authority</p>
+                                    <p class="text-gray-900 mt-1" data-bind="document.authority">Ministry of Rural Development</p>
+                                </div>
+                            </div>
+                            <div class="grid grid-cols-2 gap-4">
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600">Document Type</p>
+                                    <p class="text-gray-900 mt-1" data-bind="document.type">Annual Performance Review</p>
+                                </div>
+                                <div>
+                                    <p class="text-sm font-medium text-gray-600">Review Date</p>
+                                    <p class="text-gray-900 mt-1" data-bind="document.date">March 2024</p>
+                                </div>
+                            </div>
+                            <div>
+                                <p class="text-sm font-medium text-gray-600">Summary</p>
+                                <p class="text-gray-900 mt-1 leading-relaxed" data-bind="document.chat_summary">Comprehensive review of MGNREGA implementation across 34 states, highlighting improved employment generation rates and identifying areas for enhanced monitoring and fund utilization efficiency.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- @COMPONENT: SentimentChart -->
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Sentiment Analysis</h3>
+                        <div class="h-64 flex items-center justify-center">
+                            <!-- Placeholder for Recharts Pie Chart -->
+                            <div class="text-center">
+                                <div class="w-32 h-32 mx-auto mb-4 rounded-full border-8 border-gray-200 relative">
+                                    <div class="absolute inset-0 rounded-full" style="background: conic-gradient(#4CAF50 0deg 144deg, #FF9800 144deg 216deg, #F44336 216deg 288deg, #9E9E9E 288deg 360deg);"></div>
+                                    <div class="absolute inset-2 bg-white rounded-full flex items-center justify-center">
+                                        <span class="text-sm font-medium">Mixed</span>
+                                    </div>
+                                </div>
+                                <div class="space-y-2 text-sm">
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <div class="w-3 h-3 bg-secondary rounded mr-2"></div>
+                                            <span>Positive</span>
+                                        </div>
+                                        <span class="font-medium">40%</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <div class="w-3 h-3 bg-warning rounded mr-2"></div>
+                                            <span>Neutral</span>
+                                        </div>
+                                        <span class="font-medium">20%</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <div class="w-3 h-3 bg-red-500 rounded mr-2"></div>
+                                            <span>Negative</span>
+                                        </div>
+                                        <span class="font-medium">20%</span>
+                                    </div>
+                                    <div class="flex items-center justify-between">
+                                        <div class="flex items-center">
+                                            <div class="w-3 h-3 bg-gray-400 rounded mr-2"></div>
+                                            <span>Mixed</span>
+                                        </div>
+                                        <span class="font-medium">20%</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- @END_COMPONENT: SentimentChart -->
+                </div>
+                <!-- @END_COMPONENT: DocumentOverview -->
+
+                <!-- @COMPONENT: FindingsAndRecommendations -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Key Findings</h3>
+                        <div class="space-y-3" data-bind="analysis.key_findings">
+                            <!-- @MAP: key_findings.map(finding => ( -->
+                            <div class="flex items-start space-x-3" data-mock="true">
+                                <div class="w-2 h-2 bg-primary rounded-full mt-2"></div>
+                                <p class="text-gray-700 leading-relaxed">Employment generation increased by 23% compared to previous fiscal year, with 8.2 crore households benefiting from the scheme.</p>
+                            </div>
+                            <div class="flex items-start space-x-3" data-mock="true">
+                                <div class="w-2 h-2 bg-primary rounded-full mt-2"></div>
+                                <p class="text-gray-700 leading-relaxed">Fund utilization efficiency improved to 94.2%, with reduced delays in wage payments across most states.</p>
+                            </div>
+                            <div class="flex items-start space-x-3" data-mock="true">
+                                <div class="w-2 h-2 bg-primary rounded-full mt-2"></div>
+                                <p class="text-gray-700 leading-relaxed">Digital attendance and geo-tagging implementation reached 78% coverage, enhancing transparency and monitoring.</p>
+                            </div>
+                            <div class="flex items-start space-x-3" data-mock="true">
+                                <div class="w-2 h-2 bg-primary rounded-full mt-2"></div>
+                                <p class="text-gray-700 leading-relaxed">Rural infrastructure projects completed under MGNREGA contributed to improved connectivity in 15,000+ villages.</p>
+                            </div>
+                            <div class="flex items-start space-x-3" data-mock="true">
+                                <div class="w-2 h-2 bg-primary rounded-full mt-2"></div>
+                                <p class="text-gray-700 leading-relaxed">Women's participation in the workforce increased to 56.8%, promoting gender equality in rural employment.</p>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+                        <h3 class="text-lg font-semibold text-gray-900 mb-4">Recommendations</h3>
+                        <div class="space-y-3" data-bind="analysis.recommendations">
+                            <!-- @MAP: recommendations.map(recommendation => ( -->
+                            <div class="flex items-start space-x-3" data-mock="true">
+                                <div class="w-2 h-2 bg-secondary rounded-full mt-2"></div>
+                                <p class="text-gray-700 leading-relaxed">Implement comprehensive digital literacy programs to support complete migration to digital payment systems.</p>
+                            </div>
+                            <div class="flex items-start space-x-3" data-mock="true">
+                                <div class="w-2 h-2 bg-secondary rounded-full mt-2"></div>
+                                <p class="text-gray-700 leading-relaxed">Strengthen monitoring mechanisms in states with lower fund utilization rates to ensure optimal resource allocation.</p>
+                            </div>
+                            <div class="flex items-start space-x-3" data-mock="true">
+                                <div class="w-2 h-2 bg-secondary rounded-full mt-2"></div>
+                                <p class="text-gray-700 leading-relaxed">Expand skill development components to enhance employability beyond traditional manual labor opportunities.</p>
+                            </div>
+                            <div class="flex items-start space-x-3" data-mock="true">
+                                <div class="w-2 h-2 bg-secondary rounded-full mt-2"></div>
+                                <p class="text-gray-700 leading-relaxed">Develop climate-resilient infrastructure projects to align with environmental sustainability goals.</p>
+                            </div>
+                            <div class="flex items-start space-x-3" data-mock="true">
+                                <div class="w-2 h-2 bg-secondary rounded-full mt-2"></div>
+                                <p class="text-gray-700 leading-relaxed">Establish real-time grievance redressal systems to improve beneficiary satisfaction and program effectiveness.</p>
+                            </div>
+                            <!-- @END_MAP )) -->
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: FindingsAndRecommendations -->
+
+                <!-- @COMPONENT: PerformanceMetrics -->
+                <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 mb-8">
+                    <h3 class="text-lg font-semibold text-gray-900 mb-4">Performance Metrics</h3>
+                    <div class="h-80">
+                        <!-- Placeholder for Recharts Bar Chart -->
+                        <div class="grid grid-cols-6 gap-4 h-full items-end">
+                            <div class="text-center">
+                                <div class="bg-primary h-32 rounded-t mb-2"></div>
+                                <span class="text-xs text-gray-600">Employment Generation</span>
+                                <div class="text-sm font-medium">8.2M</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="bg-secondary h-40 rounded-t mb-2"></div>
+                                <span class="text-xs text-gray-600">Fund Utilization</span>
+                                <div class="text-sm font-medium">94.2%</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="bg-warning h-28 rounded-t mb-2"></div>
+                                <span class="text-xs text-gray-600">Digital Coverage</span>
+                                <div class="text-sm font-medium">78%</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="bg-purple-500 h-36 rounded-t mb-2"></div>
+                                <span class="text-xs text-gray-600">Infrastructure Projects</span>
+                                <div class="text-sm font-medium">15K+</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="bg-pink-500 h-24 rounded-t mb-2"></div>
+                                <span class="text-xs text-gray-600">Women Participation</span>
+                                <div class="text-sm font-medium">56.8%</div>
+                            </div>
+                            <div class="text-center">
+                                <div class="bg-indigo-500 h-44 rounded-t mb-2"></div>
+                                <span class="text-xs text-gray-600">Beneficiary Satisfaction</span>
+                                <div class="text-sm font-medium">87%</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: PerformanceMetrics -->
+
+                <!-- @COMPONENT: QuickActions -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 text-center">
+                        <div class="bg-blue-100 w-16 h-16 rounded-lg flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-comments text-primary text-2xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-2">Ask Questions</h4>
+                        <p class="text-gray-600 mb-4">Chat with the document using natural language queries to get instant insights.</p>
+                        <button class="bg-primary text-white px-6 py-2 rounded-lg hover:bg-blue-700 transition-colors w-full" data-event="click:openChat">
+                            Start Chat
+                        </button>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 text-center">
+                        <div class="bg-green-100 w-16 h-16 rounded-lg flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-file-pdf text-secondary text-2xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-2">Generate Report</h4>
+                        <p class="text-gray-600 mb-4">Create a comprehensive PDF report with all analysis and recommendations.</p>
+                        <button class="bg-secondary text-white px-6 py-2 rounded-lg hover:bg-green-600 transition-colors w-full" data-event="click:generateReport">
+                            Create Report
+                        </button>
+                    </div>
+
+                    <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200 text-center">
+                        <div class="bg-orange-100 w-16 h-16 rounded-lg flex items-center justify-center mx-auto mb-4">
+                            <i class="fas fa-upload text-warning text-2xl"></i>
+                        </div>
+                        <h4 class="text-lg font-semibold text-gray-900 mb-2">Upload New Document</h4>
+                        <p class="text-gray-600 mb-4">Process another scheme review document for comparative analysis.</p>
+                        <button class="bg-warning text-white px-6 py-2 rounded-lg hover:bg-orange-600 transition-colors w-full" data-event="click:uploadNew">
+                            Upload Document
+                        </button>
+                    </div>
+                </div>
+                <!-- @END_COMPONENT: QuickActions -->
+            </main>
+            <!-- @END_COMPONENT: DashboardContent -->
+        </div>
+        <!-- @END_COMPONENT: MainContent -->
+    </div>
+    <!-- @END_COMPONENT: AppLayout -->
+
+    <!-- @COMPONENT: UploadModal (Hidden) -->
+    <div id="uploadModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50" data-implementation="Modal overlay for file upload">
+        <div class="flex items-center justify-center min-h-screen p-4">
+            <div class="bg-white rounded-xl shadow-2xl max-w-md w-full p-6">
+                <div class="text-center mb-6">
+                    <div class="bg-blue-100 w-16 h-16 rounded-lg flex items-center justify-center mx-auto mb-4">
+                        <i class="fas fa-upload text-primary text-2xl"></i>
+                    </div>
+                    <h3 class="text-xl font-semibold text-gray-900">Upload Document</h3>
+                    <p class="text-gray-600 mt-2">Support for PDF, DOC, and image files</p>
+                </div>
+                
+                <div class="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center hover:border-primary transition-colors cursor-pointer" id="dropzone">
+                    <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                    <p class="text-gray-600">Drag and drop your file here, or <span class="text-primary font-medium">browse</span></p>
+                    <p class="text-sm text-gray-500 mt-2">Max file size: 50MB</p>
+                </div>
+                
+                <div class="flex space-x-3 mt-6">
+                    <button class="flex-1 bg-gray-200 text-gray-800 py-2 px-4 rounded-lg hover:bg-gray-300 transition-colors" onclick="document.getElementById('uploadModal').classList.add('hidden')">
+                        Cancel
+                    </button>
+                    <button class="flex-1 bg-primary text-white py-2 px-4 rounded-lg hover:bg-blue-700 transition-colors" data-event="click:handleFileUpload">
+                        Upload
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- @END_COMPONENT: UploadModal -->
+
+    <script>
+        (function() {
+            // Initialize UI interactions
+            const initializeApp = () => {
+                // TODO: Implement real file upload functionality
+                // TODO: Connect to FastAPI backend endpoints
+                // TODO: Implement Gemini API integration
+                // TODO: Add real-time document processing status
+                
+                // Mock UI interactions for demonstration
+                const uploadButtons = document.querySelectorAll('[data-event*="uploadNew"], [data-event*="handleNewUpload"]');
+                uploadButtons.forEach(button => {
+                    button.addEventListener('click', () => {
+                        document.getElementById('uploadModal').classList.remove('hidden');
+                    });
+                });
+
+                const chatButton = document.querySelector('[data-event="click:openChat"]');
+                if (chatButton) {
+                    chatButton.addEventListener('click', () => {
+                        // TODO: Navigate to chat interface
+                        console.log('Opening chat interface...');
+                    });
+                }
+
+                const reportButton = document.querySelector('[data-event="click:generateReport"]');
+                if (reportButton) {
+                    reportButton.addEventListener('click', () => {
+                        // TODO: Generate PDF report using backend
+                        console.log('Generating report...');
+                    });
+                }
+
+                // Mock drag and drop functionality
+                const dropzone = document.getElementById('dropzone');
+                if (dropzone) {
+                    dropzone.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        dropzone.classList.add('border-primary', 'bg-blue-50');
+                    });
+
+                    dropzone.addEventListener('dragleave', () => {
+                        dropzone.classList.remove('border-primary', 'bg-blue-50');
+                    });
+
+                    dropzone.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        dropzone.classList.remove('border-primary', 'bg-blue-50');
+                        // TODO: Handle file drop and processing
+                        console.log('File dropped:', e.dataTransfer.files);
+                    });
+                }
+            };
+
+            // Initialize when DOM is ready
+            if (document.readyState === 'loading') {
+                document.addEventListener('DOMContentLoaded', initializeApp);
+            } else {
+                initializeApp();
+            }
+        })();
+    </script>
+</body>
+</html>

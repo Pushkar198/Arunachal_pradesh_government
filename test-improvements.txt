@@ -1,0 +1,1 @@
+Testing the document processing improvements with different file types. This text file should be processed using normal text extraction.
